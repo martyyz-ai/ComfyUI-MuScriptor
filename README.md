@@ -61,19 +61,32 @@ The model weights are hosted on [HuggingFace](https://huggingface.co/MuScriptor)
 
 ### 🎛️ ComfyUI Node Documentation
 
-**Node Category**: `MuScriptor`  
-**Node Name**: `MuScriptor Transcribe Audio to MIDI`
+**Node Category**: `MuScriptor`
+
+#### `MuScriptor Load Model`
+
+Loads (and caches in RAM/VRAM) a MuScriptor model, either an auto-downloaded published variant or a local checkpoint of your own. Outputs a `MUSCRIPTOR_MODEL` that feeds into `MuScriptor Transcribe Audio to MIDI`. This decouples loading from transcription, so the same loaded model can feed multiple Transcribe nodes.
+
+| Parameter      | Type     | Description                                                                                                                                                                                   |
+| -------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `model_source` | `ENUM`   | Either `auto (download): small/medium/large` (fetched from HuggingFace and cached), or a local `.safetensors` file placed under `ComfyUI/models/muscriptor/`.                               |
+| `device`       | `ENUM`   | Device target: `auto`, `cuda`, `cpu`, or `mps`.                                                                                                                                              |
+| `dtype`        | `ENUM`   | Computation precision: `auto`, `float32`, `float16`, `bfloat16`.                                                                                                                             |
+
+To use your own model: drop a `.safetensors` file into `ComfyUI/models/muscriptor/` (create the folder if it doesn't exist) and optionally place a matching `config.json` (with `dim`, `num_heads`, `num_layers`, `card`) next to it so the architecture is detected correctly. Restart ComfyUI (or refresh node definitions) so it shows up in the `model_source` dropdown.
+
+**Output**: `muscriptor_model` (`MUSCRIPTOR_MODEL`)
+
+#### `MuScriptor Transcribe Audio to MIDI`
 
 #### Inputs:
 
-| Parameter         | Type                  | Description                                                                              |
-| ----------------- | --------------------- | ---------------------------------------------------------------------------------------- |
-| `audio`           | `AUDIO` _(optional)_  | ComfyUI standard `AUDIO` port. Takes priority if connected.                              |
-| `audio_path`      | `STRING` _(optional)_ | Local file path to an audio file (WAV, MP3, FLAC, etc.).                                 |
-| `model_size`      | `ENUM`                | Model size: `small`, `medium` (default), or `large`.                                     |
-| `device`          | `ENUM`                | Device target: `auto`, `cuda`, `cpu`, or `mps`.                                          |
-| `dtype`           | `ENUM`                | Computation precision: `auto`, `float32`, `float16`, `bfloat16`.                         |
-| `use_sampling`    | `BOOLEAN`             | Use temperature sampling instead of greedy decoding (default: `False`).                  |
+| Parameter          | Type                            | Description                                                                              |
+| ------------------ | -------------------------------- | ---------------------------------------------------------------------------------------- |
+| `muscriptor_model`  | `MUSCRIPTOR_MODEL`               | Model loaded from a `MuScriptor Load Model` node.                                        |
+| `audio`             | `AUDIO` _(optional)_             | ComfyUI standard `AUDIO` port. Takes priority if connected.                              |
+| `audio_path`        | `STRING` _(optional)_            | Local file path to an audio file (WAV, MP3, FLAC, etc.).                                 |
+| `use_sampling`      | `BOOLEAN`                        | Use temperature sampling instead of greedy decoding (default: `False`).                  |
 | `temperature`     | `FLOAT`               | Sampling temperature (0.0 to 2.0).                                                       |
 | `cfg_coef`        | `FLOAT`               | Classifier-free guidance coefficient (default: `1.0`).                                   |
 | `beam_size`       | `INT`                 | Beam search width (`1` = greedy/sampling, `≥2` = beam search).                           |
@@ -146,19 +159,32 @@ Os pesos dos modelos estão hospedados no [HuggingFace](https://huggingface.co/M
 
 ### 🎛️ Documentação do Nó no ComfyUI
 
-**Categoria do Nó**: `MuScriptor`  
-**Nome do Nó**: `MuScriptor Transcribe Audio to MIDI`
+**Categoria do Nó**: `MuScriptor`
+
+#### `MuScriptor Load Model`
+
+Carrega (e mantém em cache na RAM/VRAM) um modelo MuScriptor, seja uma variante publicada com download automático, seja um checkpoint local seu. Gera um `MUSCRIPTOR_MODEL` que alimenta o nó `MuScriptor Transcribe Audio to MIDI`. Isso separa o carregamento da transcrição, permitindo que o mesmo modelo carregado alimente vários nós Transcribe.
+
+| Parâmetro      | Tipo   | Descrição                                                                                                                                                              |
+| -------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `model_source` | `ENUM` | `auto (download): small/medium/large` (baixado do HuggingFace e armazenado em cache) ou um arquivo `.safetensors` local em `ComfyUI/models/muscriptor/`.             |
+| `device`       | `ENUM` | Dispositivo de execução: `auto`, `cuda`, `cpu` ou `mps`.                                                                                                             |
+| `dtype`        | `ENUM` | Precisão numérica: `auto`, `float32`, `float16`, `bfloat16`.                                                                                                         |
+
+Para usar seu próprio modelo: coloque um arquivo `.safetensors` em `ComfyUI/models/muscriptor/` (crie a pasta se não existir) e, opcionalmente, um `config.json` correspondente (com `dim`, `num_heads`, `num_layers`, `card`) ao lado dele para que a arquitetura seja detectada corretamente. Reinicie o ComfyUI (ou atualize as definições de nós) para que apareça no menu `model_source`.
+
+**Saída**: `muscriptor_model` (`MUSCRIPTOR_MODEL`)
+
+#### `MuScriptor Transcribe Audio to MIDI`
 
 #### Entradas (Inputs):
 
-| Parâmetro         | Tipo                  | Descrição                                                                             |
-| ----------------- | --------------------- | ------------------------------------------------------------------------------------- |
-| `audio`           | `AUDIO` _(opcional)_  | Porta padrão de áudio do ComfyUI. Tem prioridade se conectada.                        |
-| `audio_path`      | `STRING` _(opcional)_ | Caminho local para um arquivo de áudio (WAV, MP3, FLAC, etc.).                        |
-| `model_size`      | `ENUM`                | Tamanho do modelo: `small`, `medium` (padrão) ou `large`.                             |
-| `device`          | `ENUM`                | Dispositivo de execução: `auto`, `cuda`, `cpu` ou `mps`.                              |
-| `dtype`           | `ENUM`                | Precisão numérica: `auto`, `float32`, `float16`, `bfloat16`.                          |
-| `use_sampling`    | `BOOLEAN`             | Usar amostragem por temperatura em vez de decodificação gulosa (padrão: `False`).     |
+| Parâmetro          | Tipo                   | Descrição                                                                             |
+| ------------------- | ---------------------- | ------------------------------------------------------------------------------------- |
+| `muscriptor_model`  | `MUSCRIPTOR_MODEL`      | Modelo carregado por um nó `MuScriptor Load Model`.                                   |
+| `audio`             | `AUDIO` _(opcional)_    | Porta padrão de áudio do ComfyUI. Tem prioridade se conectada.                        |
+| `audio_path`        | `STRING` _(opcional)_   | Caminho local para um arquivo de áudio (WAV, MP3, FLAC, etc.).                        |
+| `use_sampling`      | `BOOLEAN`               | Usar amostragem por temperatura em vez de decodificação gulosa (padrão: `False`).     |
 | `temperature`     | `FLOAT`               | Temperatura da amostragem (0.0 a 2.0).                                                |
 | `cfg_coef`        | `FLOAT`               | Coeficiente do Classifier-Free Guidance (padrão: `1.0`).                              |
 | `beam_size`       | `INT`                 | Largura da busca por feixe (Beam Search) (`1` = guloso, `≥2` = busca por feixe).      |
