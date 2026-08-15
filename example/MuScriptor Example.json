@@ -1,8 +1,8 @@
 {
   "id": "e803a4eb-858b-46b8-93e4-d37300742aba",
   "revision": 0,
-  "last_node_id": 4,
-  "last_link_id": 4,
+  "last_node_id": 5,
+  "last_link_id": 5,
   "nodes": [
     {
       "id": 2,
@@ -56,7 +56,7 @@
         88
       ],
       "flags": {},
-      "order": 2,
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
@@ -99,7 +99,7 @@
         88
       ],
       "flags": {},
-      "order": 3,
+      "order": 4,
       "mode": 0,
       "inputs": [
         {
@@ -140,9 +140,14 @@
         372
       ],
       "flags": {},
-      "order": 1,
+      "order": 2,
       "mode": 0,
       "inputs": [
+        {
+          "name": "muscriptor_model",
+          "type": "MUSCRIPTOR_MODEL",
+          "link": 5
+        },
         {
           "name": "audio",
           "shape": 7,
@@ -177,9 +182,6 @@
         }
       },
       "widgets_values": [
-        "large",
-        "cuda",
-        "auto",
         false,
         1,
         1,
@@ -189,6 +191,46 @@
         "muscriptor_transcription",
         "",
         "drums"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "MuScriptorLoadModel",
+      "pos": [
+        1366.2126923678743,
+        150
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "muscriptor_model",
+          "type": "MUSCRIPTOR_MODEL",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_fearnworksnodes",
+        "ver": "0.1.2",
+        "Node name for S&R": "MuScriptorLoadModel",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "auto (download): large",
+        "cuda",
+        "auto"
       ]
     }
   ],
@@ -216,6 +258,14 @@
       4,
       0,
       "STRING"
+    ],
+    [
+      5,
+      5,
+      0,
+      1,
+      0,
+      "MUSCRIPTOR_MODEL"
     ]
   ],
   "groups": [],
